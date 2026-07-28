@@ -3,116 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>실시간 마스크 감지 시스템</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <title>마스크 착용 감지 시스템</title>
+    <!-- TensorFlow.js 라이브러리 로드 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0/dist/tf.min.js"></script>
     <style>
-        body { font-family: 'Pretendard', sans-serif; text-align: center; background: #f8f9fa; margin: 0; padding: 20px; }
-        .app-card { max-width: 450px; margin: 0 auto; background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        #webcam-container { width: 100%; border-radius: 15px; overflow: hidden; transform: rotateY(180deg); background: #000; margin-bottom: 20px; }
-        canvas { width: 100% !important; height: auto !important; }
-        .status-box { padding: 20px; border-radius: 15px; font-size: 1.4rem; font-weight: bold; margin-bottom: 20px; }
-        .on { background: #e3f9e5; color: #1f9d55; border: 2px solid #1f9d55; }
-        .off { background: #fff0f0; color: #e74c3c; border: 2px solid #e74c3c; }
-        .wait { background: #f1f3f5; color: #868e96; }
-        button { width: 100%; padding: 18px; font-size: 1.2rem; font-weight: bold; background: #0984e3; color: white; border: none; border-radius: 12px; cursor: pointer; }
-        .debug-log { background: #333; color: #00ff00; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.9rem; text-align: left; margin-top: 15px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .webcam-box {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            background-color: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* 거울 모드 효과 */
+        }
+
+        .status-btn {
+            margin-top: 24px;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: default;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* 상태별 버튼 스타일 */
+        .btn-loading {
+            background-color: #6c757d;
+        }
+        .btn-welcome {
+            background-color: #28a745; /* 마스크 썼을 때 (초록) */
+        }
+        .btn-warn {
+            background-color: #dc3545; /* 마스크 안 썼을 때 (빨강) */
+        }
+        .btn-incorrect {
+            background-color: #ffc107; /* 불완전하게 썼을 때 (주황) */
+            color: #212529;
+        }
+
+        #loading-text {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body>
 
-<div class="app-card">
-    <h2>마스크 AI 실시간 감지</h2>
-    <div id="webcam-container"></div>
-    <div id="status-display" class="status-box wait">버튼을 눌러 시작하세요</div>
-    <button id="start-btn" onclick="init()">AI 탐지 시작</button>
-    <div id="debug-log" class="debug-log">인식 결과 대기 중...</div>
-</div>
-
-<script>
-    // 🔗 본인의 모델 URL (현재 주소 그대로 유지)
-    const URL = "https://teachablemachine.withgoogle.com/models/RwmjIKEzq/";
-
-    let model, webcam;
-    let isRunning = false;
-
-    // 음성 안내 함수 (이전 음성을 즉시 취소하고 새로 말함)
-    function speak(text) {
-        window.speechSynthesis.cancel(); // 겹침 방지
-        const msg = new SpeechSynthesisUtterance(text);
-        msg.lang = 'ko-KR';
-        msg.rate = 1.1; // 약간 빠르게 설정
-        window.speechSynthesis.speak(msg);
-    }
-
-    async function init() {
-        if (isRunning) return; // 이미 실행 중이면 중복 실행 방지
+    <div class="container">
+        <h1>마스크 착용 감지 카메라</h1>
         
-        const btn = document.getElementById("start-btn");
-        btn.disabled = true;
-        btn.innerText = "시스템 작동 중...";
+        <div class="webcam-box">
+            <video id="webcam" autoplay playsinline muted></video>
+        </div>
 
-        try {
-            model = await tmImage.load(URL + "model.json", URL + "metadata.json");
-            
-            webcam = new tmImage.Webcam(400, 400, true);
-            await webcam.setup({ facingMode: "user" });
-            await webcam.play();
-            
-            // 핵심: 기존 화면을 비우고 하나만 추가하여 중복 방지
-            const container = document.getElementById("webcam-container");
-            container.innerHTML = ""; 
-            container.appendChild(webcam.canvas);
-            
-            isRunning = true;
-            window.requestAnimationFrame(loop);
-        } catch (e) {
-            alert("카메라 연결 오류!");
-            btn.disabled = false;
+        <button id="result-btn" class="status-btn btn-loading">모델 로딩 중...</button>
+        <p id="loading-text">인공지능 모델 및 웹캠을 준비하고 있습니다.</p>
+    </div>
+
+    <script>
+        const video = document.getElementById('webcam');
+        const resultBtn = document.getElementById('result-btn');
+        const loadingText = document.getElementById('loading-text');
+
+        let model;
+        const MODEL_URL = './model.json'; // 제공해주신 json 파일 경로
+
+        // 1. 웹캠 연결 함수
+        async function setupWebcam() {
+            return new Promise((resolve, reject) => {
+                navigator.mediaDevices.getUserMedia({ video: { width: 224, height: 224 } })
+                    .then((stream) => {
+                        video.srcObject = stream;
+                        video.addEventListener('loadeddata', () => resolve(), false);
+                    })
+                    .catch((err) => reject(err));
+            });
         }
-    }
 
-    async function loop() {
-        if (!isRunning) return;
-        webcam.update();
-        await predict();
-        window.requestAnimationFrame(loop);
-    }
-
-    async function predict() {
-        const prediction = await model.predict(webcam.canvas);
-        const statusDiv = document.getElementById("status-display");
-        const debugDiv = document.getElementById("debug-log");
-
-        let debugText = "🔍 <b>현재 인식:</b><br>";
-        let topClass = "";
-        let topProb = 0;
-
-        for (let i = 0; i < prediction.length; i++) {
-            const prob = (prediction[i].probability * 100).toFixed(0);
-            debugText += `${prediction[i].className}: ${prob}%<br>`;
-            if (prediction[i].probability > topProb) {
-                topProb = prediction[i].probability;
-                topClass = prediction[i].className;
+        // 2. TensorFlow.js 모델 로드
+        async function loadModel() {
+            try {
+                // 커스텀 층 혹은 Keras Layer 파싱을 포함한 tfjs 모델 로드
+                model = await tf.loadLayersModel(MODEL_URL);
+                console.log("모델 로드 성공");
+            } catch (error) {
+                console.error("모델을 로드하는 데 실패했습니다:", error);
+                loadingText.innerText = "모델 파일을 불러오지 못했습니다. 경로를 확인해주세요.";
             }
         }
-        debugDiv.innerHTML = debugText;
 
-        // 80% 이상의 확신이 있을 때 작동
-        if (topProb > 0.8) {
-            // 사용자님의 모델 클래스 이름 '마스크'와 '노마스크'에 맞게 수정됨
-            if (topClass === "마스크") {
-                statusDiv.innerText = "✅ 환영합니다!";
-                statusDiv.className = "status-box on";
-                // 말하기가 진행 중이지 않을 때만 실행하여 무한 반복
-                if (!window.speechSynthesis.speaking) speak("환영합니다");
-            } else if (topClass === "노마스크") {
-                statusDiv.innerText = "❌ 마스크를 써주세요!";
-                statusDiv.className = "status-box off";
-                if (!window.speechSynthesis.speaking) speak("마스크를 쓰고 입장해주세요");
+        // 3. 실시간 추론 및 UI 업데이트 함수
+        async function predictLoop() {
+            while (true) {
+                if (model && video.readyState === 4) {
+                    // 웹캠 프레임 캡처 및 전처리 (224x224, RGB)[cite: 1]
+                    const tensor = tf.tidy(() => {
+                        return tf.browser.fromPixels(video)
+                            .resizeBilinear([224, 224]) // 모델 입력 크기에 맞게 리사이징[cite: 1]
+                            .toFloat()
+                            .div(tf.scalar(255.0))      // 정규화 (0~1)
+                            .expandDims(0);             // 배치 차원 추가 [null, 224, 224, 3][cite: 1]
+                    });
+
+                    // Predict 실행
+                    const predictions = await model.predict(tensor).data();
+                    tensor.dispose(); // 메모리 해제
+
+                    // 가장 높은 확률의 클래스 index 추출
+                    const maxClassIndex = predictions.indexOf(Math.max(...predictions));
+
+                    // 결과에 따른 UI 업데이트 (클래스 매핑)
+                    updateUI(maxClassIndex);
+                }
+
+                // ~100ms 간격 프레임 처리 (FPS 조절)
+                await tf.nextFrame();
             }
         }
-    }
-</script>
+
+        // 4. 감지 결과에 따른 버튼 상태 업데이트
+        function updateUI(classIndex) {
+            loadingText.style.display = 'none';
+
+            if (classIndex === 0) {
+                // 마스크 미착용
+                resultBtn.innerText = "마스크를 쓰세요";
+                resultBtn.className = "status-btn btn-warn";
+            } else if (classIndex === 1) {
+                // 마스크 착용
+                resultBtn.innerText = "환영합니다";
+                resultBtn.className = "status-btn btn-welcome";
+            } else if (classIndex === 2) {
+                // 불완전한 착용 (턱스마스크 등)
+                resultBtn.innerText = "마스크를 올바르게 쓰세요";
+                resultBtn.className = "status-btn btn-incorrect";
+            }
+        }
+
+        // 메인 실행 로직
+        async function main() {
+            try {
+                await setupWebcam();
+                await loadModel();
+                predictLoop();
+            } catch (err) {
+                console.error("초기화 실패:", err);
+                loadingText.innerText = "카메라에 접근할 수 없거나 권한이 거부되었습니다.";
+            }
+        }
+
+        main();
+    </script>
 </body>
 </html>
