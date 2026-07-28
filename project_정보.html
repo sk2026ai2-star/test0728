@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중2 정보 데이터 프로젝트 가이드 & 수행평가 기준</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Palette: Slate Deep Navy (#1E293B), Blue (#3B82F6), Emerald (#10B981), Amber (#F59E0B), Rose (#EF4444) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 320px; max-height: 380px; }
+        .nav-tab.active { background-color: #3B82F6; color: white; border-color: #3B82F6; }
+        .rubric-badge-high { background-color: #DEF7EC; color: #03543F; border: 1px solid #84E1BC; }
+        .rubric-badge-mid { background-color: #FEF08A; color: #713F12; border: 1px solid #FDE047; }
+        .rubric-badge-low { background-color: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <div class="inline-block px-4 py-1.5 mb-4 text-sm font-semibold tracking-wider text-blue-600 uppercase bg-blue-100 rounded-full">2022 개정 교육과정 반영 · 수행평가 연계</div>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">중2 정보 '데이터' 프로젝트 & 수행평가 가이드</h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">실생활 데이터를 활용한 4가지 실천형 융합 프로젝트와 단원별·프로젝트별 수행평가 채점 기준(상/중/하)을 한눈에 확인하세요.</p>
+        </header>
+
+        <!-- Achievement Standards & General Rubric -->
+        <section class="mb-16">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold flex items-center">
+                        <span class="w-8 h-8 bg-blue-500 text-white rounded-lg flex items-center justify-center mr-3 text-sm font-bold">✓</span>
+                        핵심 성취기준 & 종합 평가기준
+                    </h2>
+                    <span class="text-xs text-slate-400 mt-2 md:mt-0">9정02-01 ~ 9정02-05 성취기준 기반</span>
+                </div>
+
+                <!-- Achievement Standards Badges -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="text-blue-600 font-bold text-xs mb-1">9정02-01</div>
+                        <p class="text-xs text-slate-600 font-medium">디지털 변환 가치</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="text-blue-600 font-bold text-xs mb-1">9정02-02</div>
+                        <p class="text-xs text-slate-600 font-medium">데이터 수집 및 관리</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="text-blue-600 font-bold text-xs mb-1">9정02-03</div>
+                        <p class="text-xs text-slate-600 font-medium">데이터 구조화·시각화</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="text-blue-600 font-bold text-xs mb-1">9정02-04</div>
+                        <p class="text-xs text-slate-600 font-medium">관계 파악 및 의미 해석</p>
+                    </div>
+                    <div class="p-3 rounded-2xl col-span-2 md:col-span-1 bg-slate-50 border border-slate-100">
+                        <div class="text-blue-600 font-bold text-xs mb-1">9정02-05</div>
+                        <p class="text-xs text-slate-600 font-medium">학문 융합 문제 해결</p>
+                    </div>
+                </div>
+
+                <!-- General Rubric Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+                                <th class="p-3 rounded-l-xl w-24 text-center">평가 수준</th>
+                                <th class="p-3">성취수준 명세 및 채점 기준</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="p-3 text-center">
+                                    <span class="px-3 py-1 rounded-full font-bold text-xs rubric-badge-high">상 (매우 우수)</span>
+                                </td>
+                                <td class="p-3 leading-relaxed">
+                                    주제에 적합한 실생활 데이터를 수집하여 적절한 표/차트로 구조화하고, 데이터 간의 상관관계 및 의미를 정확하게 해석할 수 있다. 나아가 정보 기술과 타 교과 지식을 융합하여 독창적이고 타당한 데이터 기반 문제 해결책을 제시할 수 있다.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-center">
+                                    <span class="px-3 py-1 rounded-full font-bold text-xs rubric-badge-mid">중 (보통)</span>
+                                </td>
+                                <td class="p-3 leading-relaxed">
+                                    주어진 안내에 따라 실생활 데이터를 수집하고 이를 차트로 시각화할 수 있다. 시각화된 데이터에서 기본적인 경향이나 의미를 도출하고, 이에 기반한 단순한 문제 해결 방안을 작성할 수 있다.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-center">
+                                    <span class="px-3 py-1 rounded-full font-bold text-xs rubric-badge-low">하 (노력 요함)</span>
+                                </td>
+                                <td class="p-3 leading-relaxed">
+                                    교사의 직접적인 도움을 받아 기초적인 데이터를 조사하거나 표로 작성할 수 있으며, 시각화 자료의 단순 수치를 읽고 기본적인 의견을 말할 수 있다.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Navigation -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-10" id="projectNav">
+            <button onclick="switchProject(0)" class="nav-tab active px-5 py-2.5 rounded-full border-2 border-slate-200 font-bold transition-all text-sm hover:border-blue-300">📱 스몸비 지도</button>
+            <button onclick="switchProject(1)" class="nav-tab px-5 py-2.5 rounded-full border-2 border-slate-200 font-bold transition-all text-sm hover:border-blue-300">🍱 급식 꿀조합</button>
+            <button onclick="switchProject(2)" class="nav-tab px-5 py-2.5 rounded-full border-2 border-slate-200 font-bold transition-all text-sm hover:border-blue-300">⌛ 스크린 타임</button>
+            <button onclick="switchProject(3)" class="nav-tab px-5 py-2.5 rounded-full border-2 border-slate-200 font-bold transition-all text-sm hover:border-blue-300">🏪 편의점 가성비</button>
+        </nav>
+
+        <!-- Project Display Area -->
+        <main id="projectContent" class="space-y-12">
+            <!-- Project Header & Chart -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div id="projectInfo">
+                    <h2 id="viewTitle" class="text-3xl font-extrabold mb-4 text-slate-800">로딩 중...</h2>
+                    <p id="viewDesc" class="text-slate-600 leading-relaxed mb-6">프로젝트에 대한 설명이 여기에 표시됩니다.</p>
+                    <div class="flex flex-wrap gap-2 mb-4" id="viewTags">
+                        <!-- Tags inserted by JS -->
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">데이터 시각화 미리보기</h3>
+                    <div class="chart-container">
+                        <canvas id="projectChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Specific Rubric (상 / 중 / 하) -->
+            <section class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 md:p-8 rounded-3xl shadow-lg">
+                <div class="flex items-center justify-between mb-6 border-b border-slate-700 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold flex items-center text-amber-400">
+                            <span class="mr-2">📝</span> 이 프로젝트의 수행평가 평가기준 (Rubric)
+                        </h3>
+                        <p class="text-slate-400 text-xs mt-1">학생 제출물(포스터, 보고서, 제안서) 평가 시 적용되는 세부 수준별 기준입니다.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- High -->
+                    <div class="bg-slate-800/80 p-5 rounded-2xl border border-emerald-500/30 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-xs rounded-full">상 (High)</span>
+                            <span class="text-xs text-slate-400 font-mono">90~100점</span>
+                        </div>
+                        <p id="rubricHigh" class="text-xs text-slate-200 leading-relaxed"></p>
+                    </div>
+                    <!-- Medium -->
+                    <div class="bg-slate-800/80 p-5 rounded-2xl border border-amber-500/30 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/40 font-bold text-xs rounded-full">중 (Medium)</span>
+                            <span class="text-xs text-slate-400 font-mono">70~89점</span>
+                        </div>
+                        <p id="rubricMid" class="text-xs text-slate-200 leading-relaxed"></p>
+                    </div>
+                    <!-- Low -->
+                    <div class="bg-slate-800/80 p-5 rounded-2xl border border-rose-500/30 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold text-xs rounded-full">하 (Low)</span>
+                            <span class="text-xs text-slate-400 font-mono">60~69점</span>
+                        </div>
+                        <p id="rubricLow" class="text-xs text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why & How Questions Section -->
+            <section>
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold">생각의 깊이를 더하는 질문</h3>
+                    <p class="text-slate-500 text-xs">데이터 탐구 과정에서 던져야 할 핵심 문제의식입니다.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-4 flex items-center text-sm">
+                            <span class="mr-2">❓</span> WHY: 원인 및 상관관계 탐구
+                        </h4>
+                        <ul id="whyList" class="space-y-3 text-slate-700 text-xs list-disc pl-5 leading-relaxed">
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100">
+                        <h4 class="font-bold text-emerald-800 mb-4 flex items-center text-sm">
+                            <span class="mr-2">💡</span> HOW: 데이터 해결 및 제안
+                        </h4>
+                        <ul id="howList" class="space-y-3 text-slate-700 text-xs list-disc pl-5 leading-relaxed">
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Steps Section -->
+            <section class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-slate-800">단계별 데이터 활동 로드맵</h3>
+                    <p class="text-slate-500 text-xs mt-1">성취기준별 수행 지표가 담긴 프로세스입니다.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mb-3 shadow-md shadow-blue-500/20 text-sm">1</div>
+                        <h4 class="font-bold text-sm mb-1">데이터 수집</h4>
+                        <span class="text-[10px] text-blue-600 font-semibold mb-2">[9정02-02]</span>
+                        <p id="step1Desc" class="text-xs text-slate-600 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mb-3 shadow-md shadow-blue-500/20 text-sm">2</div>
+                        <h4 class="font-bold text-sm mb-1">구조화·시각화</h4>
+                        <span class="text-[10px] text-blue-600 font-semibold mb-2">[9정02-03]</span>
+                        <p id="step2Desc" class="text-xs text-slate-600 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mb-3 shadow-md shadow-blue-500/20 text-sm">3</div>
+                        <h4 class="font-bold text-sm mb-1">의미 해석</h4>
+                        <span class="text-[10px] text-blue-600 font-semibold mb-2">[9정02-04]</span>
+                        <p id="step3Desc" class="text-xs text-slate-600 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold mb-3 shadow-md shadow-emerald-500/20 text-sm">4</div>
+                        <h4 class="font-bold text-sm mb-1 text-emerald-900">융합적 해결</h4>
+                        <span class="text-[10px] text-emerald-600 font-semibold mb-2">[9정02-05]</span>
+                        <p id="step4Desc" class="text-xs text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-8 border-t border-slate-200 text-center text-slate-400 text-xs">
+            <p>&copy; 2026 중학교 정보과 데이터 프로젝트 & 수행평가 교수학습 가이드</p>
+        </footer>
+    </div>
+
+    <script>
+        const projectData = [
+            {
+                title: "스몸비(Smombie) 위험 지도 제작",
+                desc: "우리 학교 내 위치별 통행량과 스몸비 비율을 관찰하고 구조화하여, 데이터 기반의 안전 캠페인 및 바닥 부착용 경고 스티커를 디자인합니다.",
+                tags: ["보행안전", "현장조사", "넛지디자인"],
+                rubric: {
+                    high: "구역별 통행량 대비 스몸비 비율을 정확히 산출하고, 상관관계를 바탕으로 위험 원인을 다각도로 분석하여 행동 변화를 유도하는 넛지 경고 스티커 및 지도 제안서를 완벽히 작성함.",
+                    mid: "구역별 스몸비 수와 비율을 구하여 평면도에 표시하고, 위험 원인에 적합한 기본적인 경고 스티커 시안을 제작함.",
+                    low: "교사의 도움을 받아 관찰 데이터를 수집하고 기초 수치를 작성하며, 단순한 안심 스티커를 표현함."
+                },
+                why: [
+                    "왜 특정 장소(급식실 앞, 계단 등)에서 스몸비 비율이 현저히 높을까?",
+                    "사람들이 위험을 알면서도 고개를 들지 못하는 진짜 이유는 무엇일까?",
+                    "관찰 수치와 실제 사고 위험성 사이의 관계는 어떨까?"
+                ],
+                how: [
+                    "단순 인원수가 아닌 '전체 대비 스몸비 비율'을 어떻게 계산할까?",
+                    "억지로 금지하는 대신 '넛지(Nudge) 디자인'으로 어떻게 고개를 들게 할까?",
+                    "데이터 결과를 바탕으로 우리 동네 안전 환경을 어떻게 개선할까?"
+                ],
+                steps: [
+                    "학교 내 4~5개 구역 설정 후 10분간 [전체 통행량] vs [스몸비 수] 기록",
+                    "구글 시트로 [위험 비율(%)] 계산 및 학교 평면도에 히트맵 표시",
+                    "통행량과 위험 비율 간의 상관관계 분석 및 위치별 위험 원인 해석",
+                    "위험 구역 맞춤형 '바닥 부착용 경고 스티커' 디자인 및 제안서 작성"
+                ],
+                chartType: 'bar',
+                chartData: {
+                    labels: ['정문', '계단A', '급식실 앞', '운동장', '복도B'],
+                    datasets: [{
+                        label: '스몸비 비율 (%)',
+                        data: [25, 42, 68, 12, 35],
+                        backgroundColor: '#3B82F6',
+                        borderRadius: 8
+                    }]
+                }
+            },
+            {
+                title: "잔반 제로! 급식 '꿀조합' 찾기",
+                desc: "매일 버려지는 잔반 데이터를 메뉴별로 분류하고 분석하여, 학생들이 좋아하면서도 영양 균형이 잡힌 최적의 식단 조합을 제안합니다.",
+                tags: ["식생활", "탄소배출", "환경보호"],
+                rubric: {
+                    high: "2주간 잔반량과 메뉴 데이터를 이중축 차트로 명확히 시각화하고, 주요리와 반찬의 궁합 관계를 논리적으로 도출하여 영양사 선생님 전달용 최적 식단 제안서를 완성함.",
+                    mid: "메뉴별 잔반량 데이터를 차트로 시각화하고 잔반이 많은 메뉴의 특징을 파악하여 개선 식단표를 구성함.",
+                    low: "급식 잔반량 수치를 수집하여 기초적인 표나 차트로 작성하고 일반적인 개선 의견을 제시함."
+                },
+                why: [
+                    "특정 메뉴의 맛 때문일까, 함께 나온 '식단 조합'의 문제일까?",
+                    "영양표상 완벽한 식단인데 학생 잔반이 유독 많은 이유는 무엇일까?",
+                    "영양사 선생님께서 특정 식단을 계속 편성하시는 데이터적 이유는?"
+                ],
+                how: [
+                    "영양 기준선을 지키면서 잔반을 50% 줄일 식단을 어떻게 만들까?",
+                    "잔반량을 '온실가스 배출량 데이터'로 변환해 보여주면 어떨까?",
+                    "최악의 조합과 최상의 조합을 한눈에 들어오는 데이터표로 만드는 방법은?"
+                ],
+                steps: [
+                    "2주간 급식 식단표 및 메뉴별 잔반량(kg) 수집 및 분류",
+                    "육류/채소 분류별 이중축 꺾은선-막대 그래프 작성 및 시각화",
+                    "주요리와 사이드 메뉴 간의 잔반 감소 관계 패턴 도출",
+                    "분석 그래프를 포함한 영양사 선생님 전달용 급식 개선 제안서 제작"
+                ],
+                chartType: 'pie',
+                chartData: {
+                    labels: ['육류', '해산물', '채소류', '곡류', '과일'],
+                    datasets: [{
+                        data: [15, 35, 40, 5, 5],
+                        backgroundColor: ['#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6']
+                    }]
+                }
+            },
+            {
+                title: "'스크린 타임' 데이터 대탐험",
+                desc: "반 친구들의 스마트폰 이용 패턴과 피로도 사이의 관계를 산점도로 분석하고, 건강한 디지털 디톡스 수칙을 세우는 프로젝트입니다.",
+                tags: ["중독예방", "피로도분석", "산점도"],
+                rubric: {
+                    high: "설문 데이터를 산점도로 올바르게 표현하고 이용 시간·콘텐츠 유형과 피로도 간 상관패턴을 정확히 분석하여, 설득력 높은 카드뉴스형 디톡스 가이드북을 제작함.",
+                    mid: "미디어 이용 시간과 피로도 데이터로 산점도를 작성하고, 경향성을 파악하여 실천 가능한 수칙을 작성함.",
+                    low: "안내에 따라 설문 데이터 수집에 참여하고 산점도 점을 찍어본 후, 일반적인 미디어 줄이기 수칙을 작성함."
+                },
+                why: [
+                    "단순 이용 시간 때문일까, '숏폼/릴스' 같은 특정 콘텐츠 때문일까?",
+                    "시험 기간만 되면 왜 미디어 이용 시간 데이터가 오히려 늘어날까?",
+                    "설문 조사 데이터와 실제 앱 측정 데이터 사이에는 왜 오차가 발생할까?"
+                ],
+                how: [
+                    "평일과 주말의 사용 패턴을 어떻게 다른 그룹으로 나누어 비교할까?",
+                    "무조건 끊는 대신, 수면을 지키는 '건강한 스크린 타임' 기준은?",
+                    "스크린 타임 데이터를 활용해 부모님/친구를 어떻게 설득할 수 있을까?"
+                ],
+                steps: [
+                    "구글 폼으로 이용 시간, 주 사용 앱, 피로도(1~5점) 설문 조사",
+                    "미디어 시간 - 피로도 간 상관관계 산점도(Scatter Plot) 시각화",
+                    "밤 11시 이후 스마트폰 사용이 피로도에 미치는 결정적 패턴 도출",
+                    "데이터 기반 디지털 디톡스 가이드북(카드뉴스) 제작 및 배포"
+                ],
+                chartType: 'scatter',
+                chartData: {
+                    datasets: [{
+                        label: '사용시간 vs 피로도',
+                        data: [
+                            {x: 1, y: 1.5}, {x: 2, y: 2}, {x: 3, y: 2.5}, {x: 4, y: 3.5}, 
+                            {x: 5, y: 4}, {x: 6, y: 4.8}, {x: 2, y: 1.8}, {x: 4, y: 4.2}
+                        ],
+                        backgroundColor: '#3B82F6'
+                    }]
+                }
+            },
+            {
+                title: "편의점 꿀조합 '가성비 vs 영양' 분석",
+                desc: "SNS에서 유행하는 편의점 세트 메뉴들의 가격과 영양 데이터를 수집하여, 용돈과 건강을 모두 지키는 합리적 소비 가이드를 만듭니다.",
+                tags: ["합리적소비", "영양성분", "지표개발"],
+                rubric: {
+                    high: "꿀조합 메뉴의 영양 성분을 1일 권장량 대비 방사형 차트로 다각도 분석하고, '가성비+영양 균형' 지표를 적용한 대안 메뉴판 대시보드를 독창적으로 기획함.",
+                    mid: "편의점 조합의 영양성분을 레이더 차트로 시각화하고, 권장량 초과 항목을 확인하여 대체 메뉴를 구성함.",
+                    low: "주어진 상품의 가격과 영양 데이터를 표로 정리하고 기초적인 메뉴 선택 소감을 작성함."
+                },
+                why: [
+                    "SNS 인기 꿀조합은 왜 대부분 '고나트륨·고당류'에 집중될까?",
+                    "5,000원 이하 예산으로 영양 균형을 맞추기 유독 힘든 이유는?",
+                    "영양성분표를 알면서도 구매 시 왜 주요하게 고려하지 않을까?"
+                ],
+                how: [
+                    "가격 대비 영양 가치를 판단할 '나만의 가성비 지수' 공식은?",
+                    "나트륨을 절반으로 줄이면서도 맛있는 대체 조합을 어떻게 입증할까?",
+                    "편의점에 '건강 간식 코너'를 제안하기 위한 인포그래픽 시각화 방법은?"
+                ],
+                steps: [
+                    "인기 꿀조합 5종의 [가격, 칼로리, 나트륨, 당류] 데이터 수집",
+                    "1일 권장량 대비 영양소 비율 방사형(레이더) 차트 작성",
+                    "배부른 조합일수록 나트륨 권장량이 초과되는 상관관계 해석",
+                    "직접 기획한 '5,000원 이하 착한 꿀조합' 메뉴판 및 대시보드 제작"
+                ],
+                chartType: 'radar',
+                chartData: {
+                    labels: ['열량', '나트륨', '당류', '단백질', '포화지방'],
+                    datasets: [{
+                        label: '불닭+소시지 조합',
+                        data: [80, 150, 40, 20, 90],
+                        borderColor: '#EF4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.2)'
+                    }, {
+                        label: '샐러드+참치 조합',
+                        data: [40, 50, 10, 60, 30],
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)'
+                    }]
+                }
+            }
+        ];
+
+        let currentChart = null;
+
+        function switchProject(index) {
+            const data = projectData[index];
+            const navButtons = document.querySelectorAll('.nav-tab');
+            
+            navButtons.forEach((btn, idx) => {
+                if(idx === index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            document.getElementById('viewTitle').innerText = data.title;
+            document.getElementById('viewDesc').innerText = data.desc;
+            
+            // Set Rubrics
+            document.getElementById('rubricHigh').innerText = data.rubric.high;
+            document.getElementById('rubricMid').innerText = data.rubric.mid;
+            document.getElementById('rubricLow').innerText = data.rubric.low;
+
+            const tagsContainer = document.getElementById('viewTags');
+            tagsContainer.innerHTML = '';
+            data.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = "bg-slate-100 text-slate-500 text-xs px-3 py-1 rounded-full border border-slate-200 font-medium";
+                span.innerText = "# " + tag;
+                tagsContainer.appendChild(span);
+            });
+
+            const renderList = (id, items) => {
+                const el = document.getElementById(id);
+                el.innerHTML = '';
+                items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerText = item;
+                    el.appendChild(li);
+                });
+            };
+
+            renderList('whyList', data.why);
+            renderList('howList', data.how);
+
+            document.getElementById('step1Desc').innerText = data.steps[0];
+            document.getElementById('step2Desc').innerText = data.steps[1];
+            document.getElementById('step3Desc').innerText = data.steps[2];
+            document.getElementById('step4Desc').innerText = data.steps[3];
+
+            updateChart(data.chartType, data.chartData);
+        }
+
+        function updateChart(type, chartData) {
+            const ctx = document.getElementById('projectChart').getContext('2d');
+            
+            if (currentChart) {
+                currentChart.destroy();
+            }
+
+            const options = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 10,
+                            padding: 15,
+                            font: { size: 10 }
+                        }
+                    }
+                }
+            };
+
+            if (type === 'scatter') {
+                options.scales = {
+                    x: { title: { display: true, text: '이용 시간 (시간)', font: { size: 10 } } },
+                    y: { title: { display: true, text: '피로도 점수', font: { size: 10 } } }
+                };
+            }
+
+            currentChart = new Chart(ctx, {
+                type: type,
+                data: chartData,
+                options: options
+            });
+        }
+
+        // Initialize with first project
+        window.onload = () => switchProject(0);
+    </script>
+</body>
+</html>
